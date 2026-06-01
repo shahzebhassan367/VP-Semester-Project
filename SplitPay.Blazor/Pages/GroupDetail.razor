@@ -1,0 +1,92 @@
+﻿@page "/group/{GroupId:int}"
+@inject ApiService Api
+@using SplitPay.Shared.Models
+@using SplitPay.Blazor.Services
+
+<div class="container mt-4">
+    <h3>Group Expenses</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input @bind="description" placeholder="Description" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <input @bind="amount" type="number" placeholder="Amount" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <button @onclick="AddExpense" class="btn btn-success w-100">+ Add Expense</button>
+        </div>
+    </div>
+
+    @if (expenses == null)
+    {
+        <p>Loading...</p>
+    }
+    else if (expenses.Count == 0)
+    {
+        <p>No expenses yet. Add one!</p>
+    }
+    else
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in expenses)
+                {
+                    <tr>
+                        <td>@e.Description</td>
+                        <td>Rs. @e.Amount</td>
+                        <td>@e.Date.ToShortDateString()</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteExpense(e.Id)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <h5>Total: Rs. @expenses.Sum(e => e.Amount)</h5>
+    }
+</div>
+
+@code {
+    [Parameter] public int GroupId { get; set; }
+    List<Expense>? expenses;
+    string description = "";
+    decimal amount = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        expenses = await Api.GetExpenses(GroupId);
+    }
+
+    async Task AddExpense()
+    {
+        if (string.IsNullOrWhiteSpace(description) || amount <= 0) return;
+        var e = new Expense
+        {
+            GroupId = GroupId,
+            PaidByUserId = 1,
+            Description = description,
+            Amount = amount
+        };
+        await Api.AddExpense(e);
+        description = "";
+        amount = 0;
+        expenses = await Api.GetExpenses(GroupId);
+    }
+
+    async Task DeleteExpense(int id)
+    {
+        await Api.DeleteExpense(id);
+        expenses = await Api.GetExpenses(GroupId);
+    }
+}

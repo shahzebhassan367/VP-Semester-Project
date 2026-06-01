@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "SplitPay.API\\SplitPay.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SplitPay.Blazor\\SplitPay.Blazor.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "SplitPay.Admin\\SplitPay.Admin.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

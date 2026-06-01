@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SplitPay.Admin/SplitPay.Admin.csproj" />
+  <Project Path="SplitPay.API/SplitPay.API.csproj" />
+  <Project Path="SplitPay.Blazor/SplitPay.Blazor.csproj" />
+  <Project Path="SplitPay.Shared/SplitPay.Shared.csproj" />
+</Solution>

@@ -1,0 +1,11 @@
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\bin\Debug\net10.0\SplitPay.Shared.deps.json
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\bin\Debug\net10.0\SplitPay.Shared.dll
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\bin\Debug\net10.0\SplitPay.Shared.pdb
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.AssemblyInfoInputs.cache
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.AssemblyInfo.cs
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.dll
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\refint\SplitPay.Shared.dll
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\SplitPay.Shared.pdb
+C:\Users\Miraan Gee\source\repos\Solution1\SplitPay.Shared\obj\Debug\net10.0\ref\SplitPay.Shared.dll

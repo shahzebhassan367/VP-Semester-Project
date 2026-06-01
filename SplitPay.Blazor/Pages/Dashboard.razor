@@ -1,0 +1,81 @@
+﻿@page "/dashboard"
+@inject ApiService Api
+@inject NavigationManager Nav
+@using SplitPay.Shared.Models
+@using SplitPay.Blazor.Services
+
+<div class="container mt-4">
+    <h3>My Groups</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input @bind="newGroupName" placeholder="Group Name" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <button @onclick="CreateGroup" class="btn btn-success w-100">+ Create Group</button>
+        </div>
+        <div class="col-md-4">
+            <input @bind="joinCode" placeholder="Enter Join Code" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <button @onclick="JoinGroup" class="btn btn-primary w-100">Join Group</button>
+        </div>
+    </div>
+
+    @if (groups == null)
+    {
+        <p>Loading...</p>
+    }
+    else if (groups.Count == 0)
+    {
+        <p>No groups yet. Create or join one!</p>
+    }
+    else
+    {
+        @foreach (var g in groups)
+        {
+            <div class="card mb-2 p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <b>@g.Name</b> — Join Code: <code>@g.JoinCode</code>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary" @onclick="OpenGroup">
+                        Open
+                    </button>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    List<Group>? groups;
+    string newGroupName = "", joinCode = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        groups = await Api.GetGroups();
+    }
+
+    async Task CreateGroup()
+    {
+        if (string.IsNullOrWhiteSpace(newGroupName)) return;
+        var g = new Group { Name = newGroupName, AdminUserId = 1 };
+        await Api.CreateGroup(g);
+        newGroupName = "";
+        groups = await Api.GetGroups();
+    }
+
+    async Task JoinGroup()
+    {
+        if (string.IsNullOrWhiteSpace(joinCode)) return;
+        await Api.JoinGroup(joinCode, 1);
+        joinCode = "";
+        groups = await Api.GetGroups();
+    }
+
+    void OpenGroup()
+    {
+        Nav.NavigateTo("/group/1");
+    }
+}

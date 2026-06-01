@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "dgSpecHash": "hO/PN73A1pE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Miraan Gee\\source\\repos\\Solution1\\SplitPay.Admin\\SplitPay.Admin.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Miraan Gee\\.nuget\\packages\\system.net.http.json\\9.0.0\\system.net.http.json.9.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference System.Net.Http.Json will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "C:\\Users\\Miraan Gee\\source\\repos\\Solution1\\SplitPay.Admin\\SplitPay.Admin.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Miraan Gee\\source\\repos\\Solution1\\SplitPay.Admin\\SplitPay.Admin.csproj",
+      "libraryId": "System.Net.Http.Json",
+      "targetGraphs": [
+        "net10.0-windows7.0"
+      ]
+    }
+  ]
+}
